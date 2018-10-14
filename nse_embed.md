@@ -1,4 +1,4 @@
-nse_embed is a utility for combining resources/assets (images, sounds, scripts, stylesheets, and text) into a single HTML file.
+nse_embed is a utility for combining resources/assets (images, sounds, scripts, stylesheets, and text) into a single HTML file. No external files are required; the resource data is encoded in Base64 data URIs.
 
 Usage:
 `nse_embed outputfile.html directories/ containing/ resources/`
