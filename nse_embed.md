@@ -15,6 +15,8 @@ Resource types, and the tags they use, are inferred from the file extension (cas
  * `js`: Becomes a `<script>` tag.
  * `html`, `txt`, `htm`: Becomes a (hidden) `<div>` tag with the contents.
 
+In relation to scripts, note that whereas nse_embed prevents any of the other resources from being visible/active until you explicitly invoke them later on, scripts will be interpreted by the browser as they are loaded. You should ensure that their behaviour is well-defined when this happens in an arbitrary loading order. So, e.g. it is fine if they define functions or data you will use later, but you need to be careful if they actually _do_ anything upon evaluation.
+
 Besides the `embed` mode described above, it can also be invoked with `link`, i.e:
 
 `nse_embed link templatefile.html directories/ containing/ resources/`
