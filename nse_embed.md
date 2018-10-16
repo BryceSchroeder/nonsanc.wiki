@@ -13,7 +13,7 @@ Resource types, and the tags they use, are inferred from the file extension (cas
  * `ogg`, `mp3`, `wav`: Become (hidden) `<audio>` tags.
  * `css`: Becomes a `<style>` tag, which will be disabled with its `onload`.
  * `js`: Becomes a `<script>` tag.
- * `html`, `txt`, `htm`: Becomes a (hidden) `<div>` tag with the contents.
+ * `html`, `txt`, `htm`: Becomes a (hidden) `<div>` tag with the contents. (If you have an explicit `body` tag in the file, the contents of this tag will be placed into the `<div>`.)
 
 In relation to scripts, note that whereas nse_embed prevents any of the other resources from being visible/active until you explicitly invoke them later on, scripts will be interpreted by the browser as they are loaded. You should ensure that their behaviour is well-defined when this happens in an arbitrary loading order. So, e.g. it is fine if they define functions or data you will use later, but you need to be careful if they actually _do_ anything upon evaluation.
 
