@@ -9,3 +9,4 @@ Welcome to the nonsanc wiki!
 
  * [[nse_embed]]
  * [[Map Editor]]
+ * [[Variable Text]]
