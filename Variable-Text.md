@@ -1,17 +1,14 @@
-The engine uses the following syntax to transform text so as to substitute correct pronouns for characters of player-selected gender and respond to storyline progress (though this is not the exclusive way of doing so, just a way of making it easier, to discourage immersion-breaking unresponsiveness to storyline events.)
+The engine uses the following syntax to transform text so as to handle things like custom names, the substitution of correct pronouns for characters of player-selected gender, and changes in response to storyline progress. (For the latter item, this is not the exclusive way of doing so, just a way of making it easier for scenario developers, and thereby to discourage immersion-breaking unresponsiveness to storyline events.)
 
-`[he], [his], [him]` - gendered pronouns for the player-defined character. (Using the masculine since it has three different forms.)
+Conventionally, `[he], [his], [him], [hers]` are gendered pronouns for the player-defined character. (Using a mix of masculine and feminine to get all required grammatical forms, e.g. you say `the dog was his` but `the dog was hers`, not *`the dog was her`.)
 
 e.g. `"I just saw [him] over there."` becomes `"I just saw her over there."` or `"I just saw him over there."` depending on the gender of the player character.
 
-`[name]` - the PC's first name. 
+`[Trainer]` - the trainer character's first name. (Jack, or Jill, depending on which the player picks.) 
 
-`[rival]` - the rival's name.
+`[Rival]` - the sibling/rival's name. (Jack if the player picked Jill, and vice versa.)
 
-`[?gang_defeated|A|B]` alternative text based on a storyline progress variable (`gang_defeated` in this example.) A is the result if the variable is 0, B 1, C (if it were there) 2, etc, i.e. in reverse order. Typically, it is just a boolean. If the variable index is out of range, it will be replaced with no text, rather than it being an error.
+`[gang_defeated][A|B]` alternative text based on a storyline progress variable (`gang_defeated` in this example.) A is the result if the variable is 0, B 1, C (if it were there) 2, etc. Typically, it is just a boolean in which case `false` is the first entry and `true` is the second. (Which might be contrary to intuition, but makes sense if you understand that `false` is interpreted here as 0 and `true` as 1.) If the variable index is out of range, it is not an error - the index "saturates" at the first alternative if the variable is below zero, and at the last alternative if the variable is greater than or equal to the length of the list of alternatives.
 
 `[A|B|C]` - random alternatives. E.g. `[Hello!|Hi!|'Sup?]`
-
-`[*Keyword]` - add a keyword to conversation keywords (generally a general information topic that can be asked about.
-
-`[! gang_defeated = true; ]` run some scripting code inside a dialogue tree. NOTE: even though it is client side, make sure that player names can't include arbitrary symbols to avoid injection...
+Alternatives can be empty or duplicated, e.g. `[B|A|A|||]`, duplication allows crude adjustment of the probability each each alternative list item is equally likely. An empty alternative list item naturally results in null text output.  
