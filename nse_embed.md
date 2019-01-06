@@ -21,4 +21,4 @@ Besides the `embed` mode described above, it can also be invoked with `link`, i.
 
 `nse_embed link templatefile.html directories/ containing/ resources/`
 
-In that case, the resulting `templatefile.pack.html` will not contain the resources embedded in it, but instead will have the resources linked. That way, you can modify them and just reload the page in your browser, rather than having to run nse_embed again. Note that nse_embed must be run from the directory containing `templatefile.html` for the resulting relative links to be correct.
+In that case, the resulting `templatefile.pack.html` will not contain the resources embedded in it, but instead will have the resources linked. That way, you can modify them and just reload the page in your browser, rather than having to run nse_embed again. Note that nse_embed must be run from the directory containing `templatefile.html` for the resulting relative links to be correct. This is intended for debugging purposes; for convenient distribution, one should generally use `embed`.
