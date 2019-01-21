@@ -6,14 +6,14 @@ Usage:
 
 This produces an output file called (in this example) `templatefile.pack.html` which contains the embedded resources replacing a special HTML comment, `<!-- _NSE_RESOURCES -->` in `templatefile.html`.
 
-The resources receive a DOM ID based on their filename. For example, if a resource is in `sprites/mons2.png`, then the ID of the resulting tag will be `<img id="sprites_mons2">`.
+The resources receive a DOM ID based on their filename. For example, if a resource is in `sprites/mons2.png`, then the ID of the resulting tag will be `<img id="sprites_mons2">`. Except for scripts, resources also receive a position in a javascript object hierarchy, for example `sprites.mons2` in the example above.
 
 Resource types, and the tags they use, are inferred from the file extension (case insensitive):
  * `png`, `gif`, `jpg`: Become (hidden) `<img>` tags.
  * `ogg`, `mp3`, `wav`: Become (hidden) `<audio>` tags.
  * `css`: Becomes a `<style>` tag, which will be disabled with its `onload`.
  * `js`: Becomes a `<script>` tag.
- * `html`, `txt`, `htm`: Becomes a (hidden) `<div>` tag with the contents. (If you have an explicit `body` tag in the file, the contents of this tag will be placed into the `<div>`.)
+ * `html`, `txt`, `htm`: Becomes a (hidden) `<div>` tag with the contents. (If you have an explicit `body` tag in the file, the contents of this tag will be placed into the `<div>`.) In the object hierarchy, the text content, rather than the `body` tag, will be stored. If the file contains YAML (begins with `---`), it will be parsed and stored in the hierarchy as a JS object. (Unfortunately, the extension `yaml` can't be used for reasons best described as _stupid_; it has to be `txt`.)
 
 In relation to scripts, note that whereas nse_embed prevents any of the other resources from being visible/active until you explicitly invoke them later on, scripts will be interpreted by the browser as they are loaded. You should ensure that their behaviour is well-defined when this happens in an arbitrary loading order. So, e.g. it is fine if they define functions or data you will use later, but you need to be careful if they actually _do_ anything upon evaluation.
 
