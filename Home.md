@@ -8,5 +8,6 @@ Welcome to the nonsanc wiki!
 ## Tool Documentation
 
  * [[nse_embed]]
+ * [[nsee2]]
  * [[Map Editor]]
  * [[Variable Text]]
